@@ -1,0 +1,59 @@
+{
+  "hard": [
+    {
+      "nama": "Figma",
+      "catatan": "wireframing, prototyping, UI components",
+      "unggulan": true
+    },
+    {
+      "nama": "Canva",
+      "catatan": "social media design, infografis, branding kit",
+      "unggulan": true
+    },
+    {
+      "nama": "MySQL",
+      "catatan": "database design, SQL query, CRUD",
+      "unggulan": true
+    },
+    {
+      "nama": "HTML",
+      "catatan": "",
+      "unggulan": false
+    },
+    {
+      "nama": "CSS",
+      "catatan": "",
+      "unggulan": false
+    },
+    {
+      "nama": "Laravel",
+      "catatan": "sedang belajar",
+      "unggulan": false
+    },
+    {
+      "nama": "Microsoft Word",
+      "catatan": "",
+      "unggulan": false
+    },
+    {
+      "nama": "Excel",
+      "catatan": "",
+      "unggulan": false
+    },
+    {
+      "nama": "PowerPoint",
+      "catatan": "",
+      "unggulan": false
+    }
+  ],
+  "soft": [
+    "Public speaking",
+    "Copywriting",
+    "Komunikasi",
+    "Kepemimpinan",
+    "Kerja tim",
+    "Problem solving",
+    "Time management",
+    "Adaptability"
+  ]
+}

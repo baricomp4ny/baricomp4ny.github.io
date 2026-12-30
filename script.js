@@ -3,41 +3,95 @@
 (function () {
   "use strict";
 
-  /* Proyek Pilihan: kartu dibuat dari data/projects.js (dikelola lewat admin.html).
-     File dimuat dengan penanda waktu (?v=...) agar selalu versi terbaru: GitHub Pages menyuruh
-     browser menyimpan file selama 10 menit, sehingga tanpa ini perubahan dari admin baru
-     terlihat belakangan. Kartu harus sudah ada sebelum efek scroll & cahaya kursor dipasang. */
+  /* Isi website dibaca dari data/*.json (diubah lewat Pages CMS, lihat .pages.yml).
+     - Teks di index.html tetap jadi cadangan jika file gagal dimuat atau JavaScript mati.
+     - Penanda waktu (?v=...) membuat perubahan langsung terlihat: GitHub Pages menyuruh
+       browser menyimpan file selama 10 menit.
+     - Semua isi harus sudah ada sebelum efek scroll, cahaya kursor, dan tombol dipasang. */
   var root = document.documentElement;
-  loadData(["data/profile.js", "data/projects.js"], function () {
-    renderProfile();
-    renderProjects();
+  var CONTACTS = { // jenis kontak → label dan ikon (#i-...)
+    email: ["Email", "mail"], github: ["GitHub", "github"], whatsapp: ["WhatsApp", "chat"],
+    instagram: ["Instagram", "instagram"], linkedin: ["LinkedIn", "linkedin"],
+    lokasi: ["Lokasi", "pin"], website: ["Website", "arrow"]
+  };
+
+  loadData(["utama", "profile", "projects", "pendidikan", "skill", "proses", "kontak"], function (d) {
+    // Kesalahan isi di satu bagian tidak boleh mematikan bagian lain
+    [
+      [renderMain, d.utama], [renderProfile, d.profile], [renderEducation, d.pendidikan],
+      [renderSkills, d.skill], [renderProcess, d.proses], [renderContact, d.kontak]
+    ].forEach(function (job) {
+      if (!job[1]) return;
+      try { job[0](job[1]); } catch (e) { console.error(e); }
+    });
+    renderProjects(d.projects);
+    initPhoto();
+    initCv();
+    initCopy();
     bindCardGlow();
     if (root.classList.contains("motion")) initScrollEffects();
   });
 
-  // Muat beberapa file data sekaligus; done() dipanggil setelah semuanya selesai (berhasil/gagal)
-  function loadData(files, done) {
-    var left = files.length;
-    var stamp = Date.now();
-    files.forEach(function (file) {
-      var s = document.createElement("script");
-      s.src = file + "?v=" + stamp;
-      s.onload = s.onerror = function () { if (--left === 0) done(); };
-      document.head.appendChild(s);
+  // Muat semua file data; done() dipanggil setelah semuanya selesai (yang gagal bernilai null)
+  function loadData(names, done) {
+    var out = {}, left = names.length, stamp = Date.now();
+    names.forEach(function (name) {
+      fetch("data/" + name + ".json?v=" + stamp)
+        .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+        .catch(function (e) { console.warn("data/" + name + ".json tidak terbaca", e); return null; })
+        .then(function (json) { out[name] = json; if (--left === 0) done(out); });
     });
   }
 
-  /* Tagline + statistik di hero dari data/profile.js. HTML bawaan tetap jadi cadangan
-     jika file tidak terbaca. (Di layar bergerak, bagian ini baru muncul ±0,6 detik
-     setelah halaman dimuat, jadi pergantian teks tidak terlihat.) */
-  function renderProfile() {
-    var p = window.PROFILE;
-    if (!p) return;
-    var tagline = document.querySelector(".hero__tagline");
-    if (tagline && p.tagline) tagline.textContent = p.tagline;
+  function $(sel) { return document.querySelector(sel); }
+  function rows(v) { return Array.isArray(v) ? v.filter(Boolean) : []; }
+  function setText(node, text) { if (node && text) node.textContent = text; }
+  function icon(name, cls) {
+    var wrap = el("span");
+    wrap.innerHTML = '<svg class="icon" aria-hidden="true"><use/></svg>';
+    var svg = wrap.firstChild;
+    if (cls) svg.classList.add(cls);
+    svg.firstChild.setAttribute("href", "#i-" + name);
+    return svg;
+  }
+  function isWebLink(v) { return /^https?:\/\/\S+$/i.test(v || ""); }
 
-    var list = document.querySelector(".stats");
-    var stats = Array.isArray(p.stats) ? p.stats.filter(function (s) { return s && s.value; }).slice(0, 3) : [];
+  /* Bagian utama: nama, peran, deskripsi, lokasi, foto, CV, kutipan */
+  function renderMain(d) {
+    var lines = (d.nama || "").split(/\r?\n/).map(function (t) { return t.trim(); }).filter(Boolean);
+    var name = $(".hero__name");
+    if (name && lines.length) {
+      name.textContent = "";
+      lines.forEach(function (line, i) {
+        if (i) name.appendChild(el("br"));
+        name.appendChild(document.createTextNode(line));
+      });
+      setText($("[data-name]"), lines.join(" "));
+    }
+    setText($(".hero__role"), d.peran);
+    setText($(".hero__desc"), d.deskripsi);
+    setText($("[data-location]"), d.lokasi);
+    setText($(".quote blockquote p"), d.kutipan);
+    setText($(".signature"), d.tanda_tangan);
+
+    // Foto bawaan punya dua format (webp + png). Foto lain cukup satu file.
+    var img = $(".hero__img");
+    if (img) {
+      if (lines.length) img.alt = "Foto " + lines.join(" ");
+      if (d.foto && !/^\/?assets\/foto\.(webp|png)$/.test(d.foto)) {
+        var source = img.parentElement.querySelector("source");
+        if (source) source.remove();
+        img.src = d.foto;
+      }
+    }
+    if (d.cv) document.querySelectorAll("[data-cv]").forEach(function (a) { a.setAttribute("href", d.cv); });
+  }
+
+  /* Tagline + statistik di hero (maks. 3) */
+  function renderProfile(p) {
+    setText($(".hero__tagline"), p.tagline);
+    var list = $(".stats");
+    var stats = rows(p.stats).filter(function (s) { return s.value; }).slice(0, 3);
     if (!list || !stats.length) return;
     list.textContent = "";
     stats.forEach(function (s) {
@@ -53,16 +107,129 @@
     });
   }
 
-  function renderProjects() {
+  function renderEducation(d) {
+    setText($("#pendidikan .section__lead"), d.pengantar);
+    var list = $(".timeline"), schools = rows(d.pendidikan);
+    if (list && schools.length) {
+      list.textContent = "";
+      schools.forEach(function (s) {
+        var li = el("li");
+        if (s.periode) li.appendChild(el("p", "timeline__date", s.periode));
+        li.appendChild(el("h4", "timeline__title", s.nama || ""));
+        if (s.keterangan) li.appendChild(el("p", "timeline__text", s.keterangan));
+        list.appendChild(li);
+      });
+    }
+    var orgs = $("[data-orgs]"), items = rows(d.organisasi);
+    if (orgs && items.length) {
+      orgs.textContent = "";
+      items.forEach(function (o) {
+        var card = el("article", "org");
+        if (o.periode) card.appendChild(el("p", "timeline__date", o.periode));
+        card.appendChild(el("h4", "org__title", o.jabatan || ""));
+        if (o.nama) card.appendChild(el("p", "org__meta", o.nama));
+        var tasks = rows(o.tugas);
+        if (tasks.length) {
+          var ul = el("ul", "org__list");
+          tasks.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+          card.appendChild(ul);
+        }
+        orgs.appendChild(card);
+      });
+    }
+  }
+
+  function renderSkills(d) {
+    fillChips($("[data-hard]"), rows(d.hard).map(function (s) {
+      var li = el("li", "chip" + (s.unggulan ? " chip--red" : ""), s.nama || "");
+      if (s.catatan) {
+        li.appendChild(document.createTextNode(" "));
+        li.appendChild(el("small", null, s.catatan));
+      }
+      return li;
+    }));
+    fillChips($("[data-soft]"), rows(d.soft).map(function (t) { return el("li", "chip", t); }));
+  }
+  function fillChips(list, items) {
+    if (!list || !items.length) return;
+    list.textContent = "";
+    items.forEach(function (li) { list.appendChild(li); });
+  }
+
+  function renderProcess(d) {
+    var list = $(".process"), steps = rows(d.langkah);
+    if (!list || steps.length < 2) return;
+    list.textContent = "";
+    list.style.setProperty("--steps", steps.length); // jumlah kolom di desktop
+    steps.forEach(function (s, i) {
+      var li = el("li", "step");
+      var ic = el("span", "step__icon");
+      ic.appendChild(icon(s.ikon || "spark"));
+      li.appendChild(ic);
+      var body = el("div", "step__body");
+      body.appendChild(el("p", "step__num", String(i + 1).padStart(2, "0")));
+      body.appendChild(el("h3", "step__title", s.judul || ""));
+      body.appendChild(el("p", "step__text", s.teks || ""));
+      li.appendChild(body);
+      list.appendChild(li);
+    });
+  }
+
+  function renderContact(d) {
+    setText($(".contact__intro"), d.pengantar);
+    var list = $(".contact-list");
+    var items = rows(d.kontak).filter(function (k) { return k.teks && CONTACTS[k.jenis]; });
+    if (!list || !items.length) return;
+    list.textContent = "";
+    items.forEach(function (k) { list.appendChild(contactItem(k)); });
+  }
+
+  function contactItem(k) {
+    var info = CONTACTS[k.jenis], isMail = k.jenis === "email", linked = !isMail && isWebLink(k.link);
+    var li = el("li");
+    var box = linked ? el("a", "contact-item") : li; // tanpa link: <li> sendiri yang jadi kartunya
+    if (linked) {
+      box.href = k.link;
+      box.target = "_blank";
+      box.rel = "noopener";
+      li.appendChild(box);
+    } else {
+      li.className = "contact-item" + (isMail ? " contact-item--email" : "");
+    }
+    var ic = el("span", "contact-item__icon");
+    ic.appendChild(icon(info[1]));
+    box.appendChild(ic);
+    var text = el("span", "contact-item__text");
+    text.appendChild(el("span", "contact-item__label", info[0]));
+    var value = el(isMail ? "a" : "span", "contact-item__value", k.teks);
+    if (isMail) value.href = "mailto:" + k.teks;
+    text.appendChild(value);
+    box.appendChild(text);
+    if (linked) box.appendChild(icon("arrow", "contact-item__go"));
+    if (isMail) {
+      var btn = el("button", "copy-btn");
+      btn.type = "button";
+      btn.setAttribute("data-copy", k.teks);
+      btn.setAttribute("aria-label", "Salin alamat email");
+      btn.appendChild(icon("copy"));
+      var label = el("span", null, "Salin");
+      label.setAttribute("data-copy-label", "");
+      btn.appendChild(label);
+      box.appendChild(btn);
+    }
+    return li;
+  }
+
+  function renderProjects(data) {
     var wrap = document.querySelector("[data-projects]");
     if (!wrap) return;
-    var list = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
+    var list = rows(data);
     wrap.textContent = "";
     if (!list.length) {
-      wrap.appendChild(el("p", "projects__empty", "Proyek segera ditambahkan."));
+      wrap.appendChild(el("p", "projects__empty", data ? "Proyek segera ditambahkan." : "Daftar proyek gagal dimuat. Coba muat ulang halaman."));
       return;
     }
-    list.forEach(function (p, i) { wrap.appendChild(projectCard(p || {}, i)); });
+    list.forEach(function (p, i) { wrap.appendChild(projectCard(p, i)); });
   }
 
   function projectCard(p, i) {
@@ -106,7 +273,7 @@
     // Link hanya dipasang jika alamatnya http(s) yang valid. Tanpa link: tampilkan status
     // (mis. "Sudah digunakan") jika diisi, selain itu "Demo segera".
     var foot = el("div", "project__foot");
-    var hasLink = /^https?:\/\/\S+$/i.test(p.link || "");
+    var hasLink = isWebLink(p.link);
     if (p.status) foot.appendChild(el("span", "live", p.status));
     if (hasLink) {
       var a = el("a", "project__link", "Lihat proyek ");
@@ -137,60 +304,66 @@
 
   /* Foto: siluet placeholder tampil sampai assets/foto.png berhasil dimuat.
      Jika file belum ada, <img> dibuang agar tidak muncul ikon gambar rusak. */
-  var photo = document.querySelector(".hero__photo");
-  var img = photo && photo.querySelector(".hero__img");
-  if (img) {
-    var onLoad = function () { photo.classList.add("has-photo"); };
-    var onError = function () { img.remove(); };
-    if (img.complete) {
-      img.naturalWidth > 0 ? onLoad() : onError();
-    } else {
-      img.addEventListener("load", onLoad, { once: true });
-      img.addEventListener("error", onError, { once: true });
+  function initPhoto() {
+    var photo = document.querySelector(".hero__photo");
+    var img = photo && photo.querySelector(".hero__img");
+    if (img) {
+      var onLoad = function () { photo.classList.add("has-photo"); };
+      var onError = function () { img.remove(); };
+      if (img.complete) {
+        img.naturalWidth > 0 ? onLoad() : onError();
+      } else {
+        img.addEventListener("load", onLoad, { once: true });
+        img.addEventListener("error", onError, { once: true });
+      }
     }
   }
 
   /* CV: kalau assets/cv.pdf belum diunggah ke GitHub Pages, tombol diganti
      menjadi "CV segera" (abu-abu) supaya tidak ada link mati.
      Hanya dicek saat dibuka lewat http(s); saat dibuka langsung dari file, dilewati. */
-  var cvLinks = document.querySelectorAll("[data-cv]");
-  if (cvLinks.length && /^https?:$/.test(location.protocol) && window.fetch) {
-    fetch(cvLinks[0].getAttribute("href"), { method: "HEAD", cache: "no-store" })
-      .then(function (res) {
-        var type = res.headers.get("content-type") || "";
-        if (!res.ok || type.indexOf("pdf") === -1) disableCv();
-      })
-      .catch(function () { /* jaringan bermasalah: biarkan tombol apa adanya */ });
-  }
-  function disableCv() {
-    cvLinks.forEach(function (a) {
-      a.removeAttribute("href");
-      a.removeAttribute("download");
-      a.classList.add("is-disabled");
-      a.setAttribute("aria-disabled", "true");
-      var label = a.querySelector("[data-cv-label]");
-      if (label) label.textContent = "CV segera";
-    });
+  function initCv() {
+    var cvLinks = document.querySelectorAll("[data-cv]");
+    if (cvLinks.length && /^https?:$/.test(location.protocol) && window.fetch) {
+      fetch(cvLinks[0].getAttribute("href"), { method: "HEAD", cache: "no-store" })
+        .then(function (res) {
+          var type = res.headers.get("content-type") || "";
+          if (!res.ok || type.indexOf("pdf") === -1) disableCv();
+        })
+        .catch(function () { /* jaringan bermasalah: biarkan tombol apa adanya */ });
+    }
+    function disableCv() {
+      cvLinks.forEach(function (a) {
+        a.removeAttribute("href");
+        a.removeAttribute("download");
+        a.classList.add("is-disabled");
+        a.setAttribute("aria-disabled", "true");
+        var label = a.querySelector("[data-cv-label]");
+        if (label) label.textContent = "CV segera";
+      });
+    }
   }
 
   /* Tombol "Salin" email */
-  var status = document.querySelector("[data-copy-status]");
-  document.querySelectorAll("[data-copy]").forEach(function (btn) {
-    var label = btn.querySelector("[data-copy-label]");
-    var timer;
-    btn.addEventListener("click", function () {
-      copyText(btn.getAttribute("data-copy")).then(function (ok) {
-        if (label) label.textContent = ok ? "Tersalin!" : "Gagal";
-        btn.classList.toggle("is-copied", ok);
-        if (status) status.textContent = ok ? "Alamat email disalin." : "Gagal menyalin, silakan salin manual.";
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          if (label) label.textContent = "Salin";
-          btn.classList.remove("is-copied");
-        }, 2000);
+  function initCopy() {
+    var status = document.querySelector("[data-copy-status]");
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      var label = btn.querySelector("[data-copy-label]");
+      var timer;
+      btn.addEventListener("click", function () {
+        copyText(btn.getAttribute("data-copy")).then(function (ok) {
+          if (label) label.textContent = ok ? "Tersalin!" : "Gagal";
+          btn.classList.toggle("is-copied", ok);
+          if (status) status.textContent = ok ? "Alamat email disalin." : "Gagal menyalin, silakan salin manual.";
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            if (label) label.textContent = "Salin";
+            btn.classList.remove("is-copied");
+          }, 2000);
+        });
       });
     });
-  });
+  }
 
   /* Kartu proyek: posisi kursor untuk efek cahaya */
   function bindCardGlow() {

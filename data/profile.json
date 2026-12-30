@@ -1,5 +1,4 @@
-/* Data "Profil" (tagline + statistik di bagian atas). Dikelola lewat admin.html — boleh diedit manual, jaga format JSON-nya. */
-window.PROFILE = {
+{
   "tagline": "Merancang tampilan yang mudah dipakai, dan sistem yang rapi di baliknya.",
   "stats": [
     {
@@ -18,4 +17,4 @@ window.PROFILE = {
       "note": "(Indonesia, Inggris)"
     }
   ]
-};
+}

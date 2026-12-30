@@ -1,0 +1,27 @@
+{
+  "pengantar": "Terbiasa memulai dari riset dan Design Thinking, merancang antarmuka di Figma, lalu membangun database MySQL di baliknya. Sedang mencari kesempatan magang untuk menerapkan kemampuan ini di proyek nyata.",
+  "pendidikan": [
+    {
+      "periode": "Sep 2024 – sekarang",
+      "nama": "Universitas Bina Sarana Informatika",
+      "keterangan": "S1 Sistem Informasi, Fakultas Teknik dan Informatika"
+    },
+    {
+      "periode": "2021 – 2024",
+      "nama": "MAN 1 Kota Bogor",
+      "keterangan": "Jurusan IPS"
+    }
+  ],
+  "organisasi": [
+    {
+      "periode": "Jun 2022 – Jun 2023",
+      "jabatan": "Sekretaris OSIM",
+      "nama": "Organisasi Siswa Intra Madrasah · MAN 1 Kota Bogor",
+      "tugas": [
+        "Mengelola surat masuk/keluar dan arsip digital",
+        "Menyusun proposal, notulen, dan daftar hadir",
+        "Membuat template surat dan surat edaran dengan Canva"
+      ]
+    }
+  ]
+}

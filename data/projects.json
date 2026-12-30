@@ -1,5 +1,4 @@
-/* Data "Proyek Pilihan". Dikelola lewat admin.html — boleh diedit manual, jaga format JSON-nya. */
-window.PROJECTS = [
+[
   {
     "title": "Edu-Harmony",
     "type": "Website edukasi",
@@ -88,4 +87,4 @@ window.PROJECTS = [
     "status": "",
     "image": "assets/projects/silvi.svg"
   }
-];
+]

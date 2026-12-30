@@ -12,10 +12,16 @@ Portofolio/
 ├── index.html          # seluruh isi halaman (8 bagian, urut dari atas)
 ├── style.css           # tampilan; mobile-first, lalu @media untuk layar lebar
 ├── script.js           # kartu proyek, foto, cek CV, tombol Salin, efek scroll
-├── admin.html/.css/.js # halaman admin untuk mengelola Proyek Pilihan
-├── data/
-│   ├── profile.js      # tagline + 3 statistik di bagian atas (diubah lewat admin)
-│   └── projects.js     # data Proyek Pilihan (diubah lewat admin)
+├── .pages.yml          # formulir edit untuk Pages CMS
+├── admin.html/.css/.js # admin lama (cadangan): proyek, tagline, statistik, CV
+├── data/               # semua isi website (JSON)
+│   ├── utama.json      # nama, peran, deskripsi, lokasi, foto, CV, kutipan
+│   ├── profile.json    # tagline + statistik di bagian atas
+│   ├── projects.json   # Proyek Pilihan
+│   ├── pendidikan.json # pendidikan + organisasi
+│   ├── skill.json      # hard skill + soft skill
+│   ├── proses.json     # Cara Saya Bekerja
+│   └── kontak.json     # daftar kontak
 ├── silvi/              # demo tampilan SILVI (HTML statis hasil potret aplikasi Laravel)
 ├── data.txt            # sumber data isi website
 ├── referensi.png       # acuan gaya visual
@@ -25,7 +31,21 @@ Portofolio/
     └── projects/       # gambar kartu proyek
 ```
 
-## Admin: mengelola Proyek Pilihan
+## Mengedit isi lewat Pages CMS
+
+1. Buka **https://app.pagescms.org** dan masuk dengan GitHub.
+2. Saat memasang aplikasinya, pilih *Only select repositories* → `baricomp4ny.github.io`.
+3. Pilih repo dan branch `main`, ubah isi lewat formulir, lalu **Save**.
+   Setiap Save langsung menjadi commit; website diperbarui dalam ± 1–2 menit.
+
+Catatan:
+- Kompres gambar sebelum diunggah; Pages CMS menyimpan file yang diunggah.
+- Judul bagian (mis. "Proyek Pilihan"), judul tab, dan teks pratinjau link masih ada di `index.html`.
+- Teks di `index.html` adalah cadangan jika data gagal dimuat. Untuk perubahan besar, perbarui juga di sana.
+- Data dimuat dengan `fetch`, jadi untuk melihat di komputer jalankan
+  `python -m http.server 8765` lalu buka http://localhost:8765 (jangan klik dua kali `index.html`).
+
+## Admin lama (cadangan)
 
 Buka **https://baricomp4ny.github.io/admin.html** (tidak ditautkan dari website
 dan tidak diindeks Google). Dari sana Anda bisa menambah, mengedit, menghapus,
@@ -36,7 +56,7 @@ dan mengurutkan proyek, termasuk mengunggah gambar.
    `baricomp4ny.github.io`, izin **Contents: Read and write**.
 2. **Hubungkan.** Tempel token dan klik *Hubungkan*. Data terbaru dimuat dari GitHub.
 3. **Ubah profil (opsional).** Di bagian *2. Profil (bagian atas)*, ubah tagline dan
-   3 angka statistik di samping foto (disimpan di `data/profile.js`).
+   3 angka statistik di samping foto (disimpan di `data/profile.json`).
 4. **Ubah proyek.** Kosongkan kolom Link agar kartu menampilkan "Demo segera".
    Gambar otomatis diperkecil (maks. lebar 1280px) dan dikompres ke WebP.
 5. **Ganti CV (opsional).** Di bagian *4. CV*, pilih file PDF baru (maks. 10 MB).
@@ -50,7 +70,7 @@ Keamanan:
   token hilang saat tab ditutup. Centang hanya di perangkat pribadi.
 - Jika token bocor, hapus di GitHub (Settings → Developer settings) lalu buat baru.
 
-Tanpa token, tombol **Unduh file (manual)** mengunduh `projects.js` dan gambar baru,
+Tanpa token, tombol **Unduh file (manual)** mengunduh `projects.json` dan gambar baru,
 lalu Anda upload sendiri ke folder `data/` dan `assets/projects/` di GitHub.
 
 ## Mengganti foto

@@ -22,11 +22,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <!-- Animasi scroll hanya aktif jika perangkat tidak meminta "kurangi gerakan" -->
   <script>if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
   <!-- ?v=... dinaikkan setiap kali style.css/script.js diubah, agar browser tidak memakai versi lama -->
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
   <noscript><style>.hero__img { opacity: 1; }</style></noscript>
 </head>
 <body>
@@ -41,7 +41,7 @@
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M9.5 9.5c.5 2 2.5 4 4.5 4.5l1-1.2 2 .8-.4 1.6c-3.8.2-7.6-3.6-7.4-7.4l1.6-.4.8 2z"/></symbol>
       <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
       <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1.3-3 3-3s2 1.3 2 3V17"/></symbol>
-      <symbol id="i-copy"viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
       <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
       <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
@@ -81,7 +81,7 @@
           </div>
           <p class="hero__loc anim" style="--d:6">
             <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            Kota Bogor, Indonesia
+            <span data-location>Kota Bogor, Indonesia</span>
           </p>
         </div>
 
@@ -156,6 +156,7 @@
             </ol>
 
             <h3 class="block-title block-title--spaced"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Organisasi</h3>
+            <div class="orgs" data-orgs>
             <article class="org">
               <p class="timeline__date">Jun 2022 – Jun 2023</p>
               <h4 class="org__title">Sekretaris OSIM</h4>
@@ -166,11 +167,12 @@
                 <li>Membuat template surat dan surat edaran dengan Canva</li>
               </ul>
             </article>
+            </div>
           </div>
 
           <div>
             <h3 class="block-title"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg>Hard skill</h3>
-            <ul class="chips chips--lg">
+            <ul class="chips chips--lg" data-hard>
               <li class="chip chip--red">Figma <small>wireframing, prototyping, UI components</small></li>
               <li class="chip chip--red">Canva <small>social media design, infografis, branding kit</small></li>
               <li class="chip chip--red">MySQL <small>database design, SQL query, CRUD</small></li>
@@ -183,7 +185,7 @@
             </ul>
 
             <h3 class="block-title block-title--spaced"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Soft skill</h3>
-            <ul class="chips chips--lg">
+            <ul class="chips chips--lg" data-soft>
               <li class="chip">Public speaking</li>
               <li class="chip">Copywriting</li>
               <li class="chip">Komunikasi</li>
@@ -340,7 +342,7 @@
   <!-- 8. FOOTER -->
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© <span data-year>2026</span> Muhammad Fikri Bari</p>
+      <p>© <span data-year>2026</span> <span data-name>Muhammad Fikri Bari</span></p>
     </div>
   </footer>
 </body>

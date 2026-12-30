@@ -1,0 +1,29 @@
+{
+  "langkah": [
+    {
+      "judul": "Empathize",
+      "teks": "Memahami pengguna dan masalahnya",
+      "ikon": "users"
+    },
+    {
+      "judul": "Define",
+      "teks": "Merumuskan kebutuhan sistem",
+      "ikon": "target"
+    },
+    {
+      "judul": "Design",
+      "teks": "Wireframe & prototype di Figma",
+      "ikon": "layout"
+    },
+    {
+      "judul": "Build",
+      "teks": "Database MySQL dan implementasi CRUD",
+      "ikon": "db"
+    },
+    {
+      "judul": "Test",
+      "teks": "Usability testing dan perbaikan",
+      "ikon": "test"
+    }
+  ]
+}

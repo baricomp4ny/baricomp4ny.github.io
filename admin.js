@@ -1,12 +1,12 @@
 /* Admin Portofolio
-   - Mengelola data/profile.js (tagline + statistik), data/projects.js (urutan, teks, gambar) dan CV.
+   - Mengelola data/profile.json (tagline + statistik), data/projects.json (urutan, teks, gambar) dan CV.
    - Publikasi: satu commit ke GitHub lewat API (Git Data API), lalu GitHub Pages membangun ulang website.
    - Token GitHub hanya disimpan di browser ini dan hanya dikirim ke api.github.com. */
-(() => {
+(async () => {
   "use strict";
 
-  const DATA_PATH = "data/projects.js";
-  const PROFILE_PATH = "data/profile.js";
+  const DATA_PATH = "data/projects.json";
+  const PROFILE_PATH = "data/profile.json";
   const CV_PATH = "assets/cv.pdf";
   const MAX_CV_SIZE = 10 * 1024 * 1024;
   const IMAGE_DIR = "assets/projects/";
@@ -16,18 +16,27 @@
   const $ = (sel) => document.querySelector(sel);
   const clone = (v) => JSON.parse(JSON.stringify(v));
 
+  // Tahan semua form sampai data selesai dimuat, agar token tidak pernah terkirim lewat URL
+  const holdSubmit = (e) => e.preventDefault();
+  document.addEventListener("submit", holdSubmit);
+
+  // Data yang sedang tayang; null jika file tidak terbaca
+  const loadLocal = (path) => fetch(`${path}?v=${Date.now()}`).then((res) => (res.ok ? res.json() : null)).catch(() => null);
+  const [localProjects, localProfile] = await Promise.all([loadLocal(DATA_PATH), loadLocal(PROFILE_PATH)]);
+  document.removeEventListener("submit", holdSubmit);
+
   const state = {
-    projects: normalizeList(window.PROJECTS),
+    projects: normalizeList(localProjects),
     baseline: [],          // data terakhir yang tersimpan (lokal atau di GitHub)
-    remoteSha: null,       // sha data/projects.js di GitHub saat dimuat (cek bentrok)
+    remoteSha: null,       // sha data/projects.json di GitHub saat dimuat (cek bentrok)
     images: new Map(),     // path gambar baru → { blob, url } (belum diunggah)
     conn: null,            // { owner, repo, branch, token }
     editing: -1,           // indeks yang sedang diedit (-1 = baru)
     draftImage: undefined, // undefined = tidak berubah, null = dihapus, { path, blob, url } = baru
     cv: null,              // { blob, name } = CV baru yang belum dipublikasikan
-    profile: normalizeProfile(window.PROFILE),
+    profile: normalizeProfile(localProfile),
     profileBase: null,     // profil terakhir yang tersimpan
-    profileSha: null,      // sha data/profile.js di GitHub saat dimuat
+    profileSha: null,      // sha data/profile.json di GitHub saat dimuat
   };
   state.baseline = clone(state.projects);
   state.profileBase = clone(state.profile);
@@ -78,13 +87,10 @@
   function normalizeList(list) { return Array.isArray(list) ? list.map(normalize) : []; }
 
   function serialize(list) {
-    return '/* Data "Proyek Pilihan". Dikelola lewat admin.html — boleh diedit manual, jaga format JSON-nya. */\n' +
-      "window.PROJECTS = " + JSON.stringify(list, null, 2) + ";\n";
+    return JSON.stringify(list, null, 2) + "\n";
   }
   function parse(text) {
-    const m = text.match(/window\.PROJECTS\s*=\s*([\s\S]*?);?\s*$/);
-    if (!m) throw new Error("Format data/projects.js tidak dikenali.");
-    return normalizeList(JSON.parse(m[1]));
+    return normalizeList(JSON.parse(text));
   }
 
   // Profil: tagline + tepat 3 statistik { value, label, note }
@@ -101,13 +107,10 @@
     };
   }
   function serializeProfile(profile) {
-    return '/* Data "Profil" (tagline + statistik di bagian atas). Dikelola lewat admin.html — boleh diedit manual, jaga format JSON-nya. */\n' +
-      "window.PROFILE = " + JSON.stringify(profile, null, 2) + ";\n";
+    return JSON.stringify(profile, null, 2) + "\n";
   }
   function parseProfile(text) {
-    const m = text.match(/window\.PROFILE\s*=\s*([\s\S]*?);?\s*$/);
-    if (!m) throw new Error("Format data/profile.js tidak dikenali.");
-    return normalizeProfile(JSON.parse(m[1]));
+    return normalizeProfile(JSON.parse(text));
   }
   const profileDirty = () => JSON.stringify(state.profile) !== JSON.stringify(state.profileBase);
 
@@ -711,14 +714,14 @@
   });
 
   $("#download").addEventListener("click", () => {
-    saveFile(new Blob([serialize(state.projects)], { type: "text/javascript" }), "projects.js");
+    saveFile(new Blob([serialize(state.projects)], { type: "application/json" }), "projects.json");
     const withProfile = profileDirty();
-    if (withProfile) saveFile(new Blob([serializeProfile(state.profile)], { type: "text/javascript" }), "profile.js");
+    if (withProfile) saveFile(new Blob([serializeProfile(state.profile)], { type: "application/json" }), "profile.json");
     const imgs = pendingImages();
     imgs.forEach((path) => saveFile(state.images.get(path).blob, path.split("/").pop()));
     setStatus("#pub-status",
-      `Diunduh: projects.js${withProfile ? ", profile.js" : ""}${imgs.length ? ` dan ${imgs.length} gambar` : ""}. ` +
-      `Unggah manual ke GitHub: ${withProfile ? "projects.js & profile.js" : "projects.js"} → folder data/` +
+      `Diunduh: projects.json${withProfile ? ", profile.json" : ""}${imgs.length ? ` dan ${imgs.length} gambar` : ""}. ` +
+      `Unggah manual ke GitHub: ${withProfile ? "projects.json & profile.json" : "projects.json"} → folder data/` +
       (imgs.length ? ", gambar → folder assets/projects/." : ".") +
       (state.cv ? " Untuk CV: unggah file PDF Anda ke folder assets/ dengan nama cv.pdf." : ""), "ok");
   });
@@ -745,7 +748,7 @@
     try { connForm.remember.checked = !!JSON.parse(localStorage.getItem(STORE_KEY) || "{}").token; } catch (e) { /* abaikan */ }
     connForm.requestSubmit();
   }
-  if (!window.PROJECTS) setStatus("#conn-status", "data/projects.js tidak terbaca. Hubungkan GitHub untuk memuat data.", "err");
+  if (!localProjects) setStatus("#conn-status", "data/projects.json tidak terbaca. Hubungkan GitHub untuk memuat data.", "err");
   fillProfileForm();
   renderList();
 })();

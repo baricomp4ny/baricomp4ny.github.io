@@ -1,0 +1,35 @@
+{
+  "pengantar": "Saya terbuka untuk kesempatan magang. Hubungi saya lewat salah satu kanal di bawah ini.",
+  "kontak": [
+    {
+      "jenis": "email",
+      "teks": "muhammadfikribari@gmail.com",
+      "link": ""
+    },
+    {
+      "jenis": "github",
+      "teks": "github.com/baricomp4ny",
+      "link": "https://github.com/baricomp4ny"
+    },
+    {
+      "jenis": "whatsapp",
+      "teks": "+6285693227569",
+      "link": "https://wa.me/6285693227569"
+    },
+    {
+      "jenis": "instagram",
+      "teks": "@bariii.mf",
+      "link": "https://www.instagram.com/bariii.mf/"
+    },
+    {
+      "jenis": "lokasi",
+      "teks": "Kota Bogor, Indonesia",
+      "link": ""
+    },
+    {
+      "jenis": "linkedin",
+      "teks": "Muhammad Fikri Bari",
+      "link": "https://www.linkedin.com/in/muhammad-fikri-bari-199697366"
+    }
+  ]
+}

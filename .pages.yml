@@ -1,0 +1,169 @@
+# Pengaturan Pages CMS (https://app.pagescms.org) untuk website ini.
+# File ini hanya mengatur formulir edit, tidak memengaruhi tampilan website.
+# Nama field harus sama dengan kunci di data/*.json dan yang dibaca script.js.
+
+media:
+  input: assets
+  output: assets # tanpa garis miring di depan, sama seperti path yang dipakai website
+  rename: safe
+
+settings:
+  content:
+    merge: true # kunci yang tidak ada di formulir tidak ikut terhapus
+
+content:
+  - name: utama
+    label: Profil & foto
+    type: file
+    path: data/utama.json
+    fields:
+      - name: nama
+        label: Nama
+        type: text
+        required: true
+        description: Tekan Enter untuk memecah nama menjadi dua baris.
+      - { name: peran, label: Peran, type: string, required: true }
+      - { name: deskripsi, label: Deskripsi singkat, type: text, required: true }
+      - { name: lokasi, label: Lokasi, type: string }
+      - name: foto
+        label: Foto
+        type: image
+        description: Foto setengah badan dengan latar transparan (PNG/WebP), sebaiknya di bawah 300 KB.
+        options: { extensions: [png, webp, jpg, jpeg], maxsize: 2MB }
+      - name: cv
+        label: File CV
+        type: file
+        description: Dipakai tombol Download CV.
+        options: { extensions: [pdf], maxsize: 10MB }
+      - { name: kutipan, label: Kutipan, type: text }
+      - { name: tanda_tangan, label: Tanda tangan kutipan, type: string }
+
+  - name: profile
+    label: Tagline & statistik
+    type: file
+    path: data/profile.json
+    fields:
+      - { name: tagline, label: Tagline, type: text, required: true }
+      - name: stats
+        label: Statistik
+        type: object
+        list: { min: 1, max: 3 }
+        fields:
+          - { name: value, label: Angka, type: string, required: true }
+          - { name: label, label: Keterangan, type: string, required: true }
+          - { name: note, label: Catatan kecil (opsional), type: string }
+
+  - name: projects
+    label: Proyek
+    type: file
+    path: data/projects.json
+    list: true
+    fields:
+      - { name: title, label: Nama proyek, type: string, required: true }
+      - { name: type, label: Jenis proyek, type: string, description: "Contoh: Website edukasi" }
+      - { name: period, label: Periode, type: string, description: "Contoh: Sep 2025 – Jan 2026" }
+      - { name: description, label: Deskripsi, type: text, required: true }
+      - { name: role, label: Peran saya (opsional), type: string }
+      - { name: tech, label: Teknologi, type: string, list: true }
+      - name: link
+        label: Link demo / GitHub (opsional)
+        type: string
+        description: Harus diawali https://. Jika kosong dan status juga kosong, kartu menampilkan "Demo segera".
+      - { name: status, label: Status (opsional), type: string, description: "Contoh: Sudah digunakan" }
+      - name: image
+        label: Gambar
+        type: image
+        description: Rasio 16:10, lebar sekitar 1280px. Kompres dulu sebelum diunggah.
+        options: { path: assets/projects, extensions: [png, webp, jpg, jpeg, svg], maxsize: 1MB }
+
+  - name: pendidikan
+    label: Pendidikan & organisasi
+    type: file
+    path: data/pendidikan.json
+    fields:
+      - { name: pengantar, label: Kalimat pengantar, type: text }
+      - name: pendidikan
+        label: Pendidikan
+        type: object
+        list: { min: 1 }
+        fields:
+          - { name: periode, label: Periode, type: string }
+          - { name: nama, label: Nama sekolah / kampus, type: string, required: true }
+          - { name: keterangan, label: Jurusan, type: string }
+      - name: organisasi
+        label: Organisasi
+        type: object
+        list: { min: 1 }
+        fields:
+          - { name: periode, label: Periode, type: string }
+          - { name: jabatan, label: Jabatan, type: string, required: true }
+          - { name: nama, label: Nama organisasi, type: string }
+          - { name: tugas, label: Tugas, type: string, list: true }
+
+  - name: skill
+    label: Skill
+    type: file
+    path: data/skill.json
+    fields:
+      - name: hard
+        label: Hard skill
+        type: object
+        list: { min: 1 }
+        fields:
+          - { name: nama, label: Nama, type: string, required: true }
+          - { name: catatan, label: Catatan (opsional), type: string }
+          - { name: unggulan, label: Tampilkan merah (unggulan), type: boolean }
+      - { name: soft, label: Soft skill, type: string, list: { min: 1 } }
+
+  - name: proses
+    label: Cara kerja
+    type: file
+    path: data/proses.json
+    fields:
+      - name: langkah
+        label: Langkah
+        type: object
+        list: { min: 2, max: 6 }
+        fields:
+          - { name: judul, label: Judul, type: string, required: true }
+          - { name: teks, label: Penjelasan, type: string }
+          - name: ikon
+            label: Ikon
+            type: select
+            options:
+              values:
+                - { value: users, label: Orang }
+                - { value: target, label: Target }
+                - { value: layout, label: Tata letak }
+                - { value: db, label: Database }
+                - { value: test, label: Centang }
+                - { value: doc, label: Dokumen }
+                - { value: cap, label: Topi wisuda }
+                - { value: spark, label: Kilau }
+
+  - name: kontak
+    label: Kontak
+    type: file
+    path: data/kontak.json
+    fields:
+      - { name: pengantar, label: Kalimat pengantar, type: text }
+      - name: kontak
+        label: Daftar kontak
+        type: object
+        list: { min: 1 }
+        fields:
+          - name: jenis
+            label: Jenis
+            type: select
+            required: true
+            options:
+              values:
+                - { value: email, label: Email }
+                - { value: github, label: GitHub }
+                - { value: whatsapp, label: WhatsApp }
+                - { value: instagram, label: Instagram }
+                - { value: linkedin, label: LinkedIn }
+                - { value: website, label: Website }
+                - { value: lokasi, label: Lokasi }
+          - { name: teks, label: Teks yang tampil, type: string, required: true }
+          - { name: link, label: Link, type: string, description: "Diawali https://. Kosongkan untuk email dan lokasi." }

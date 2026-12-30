@@ -611,6 +611,7 @@ button { font: inherit; color: inherit; }
 .timeline__title { font-size: 1.15rem; font-weight: 800; line-height: 1.3; margin-top: 0.15rem; }
 .timeline__text { color: var(--muted); font-size: 0.92rem; }
 
+.orgs { display: grid; gap: 1rem; }
 .org {
   padding: 1.5rem;
   border: 1px solid var(--line);
@@ -861,12 +862,12 @@ a.contact-item:hover .contact-item__go { color: var(--red-text); transform: tran
 @media (min-width: 900px) {
   .edu-grid { grid-template-columns: 1fr 1.1fr; gap: 4.5rem; }
 
-  .process { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+  .process { grid-template-columns: repeat(var(--steps, 5), minmax(0, 1fr)); gap: 0; }
   .process::before {
     top: 1.75rem;
     bottom: auto;
-    left: 10%;
-    right: 10%;
+    left: calc(50% / var(--steps, 5)); /* tengah kolom pertama → tengah kolom terakhir */
+    right: calc(50% / var(--steps, 5));
     width: auto;
     height: 2px;
     transform: translateY(-50%);
