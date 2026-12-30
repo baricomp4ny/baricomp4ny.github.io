@@ -4,7 +4,7 @@ DATA PORTOFOLIO - MUHAMMAD FIKRI BARI
 Nama lengkap   : Muhammad Fikri Bari
 Peran          : UI/UX Designer & Web Developer
 Lokasi         : Kota Bogor, Indonesia
-Tentang saya   : Mahasiswa S1 Sistem Informasi di Universitas Bina Sarana Informatika yang senang merancang sistem dari sisi pengguna dan data. Terbiasa memulai dari riset dan Design Thinking, merancang antarmuka di Figma, lalu membangun database MySQL di baliknya. Sedang mencari kesempatan magang untuk menerapkan kemampuan ini di proyek nyata.
+Tentang saya   : Mahasiswa S1 Sistem Informasi di Universitas Bina Sarana Informatika yang senang merancang sistem dari sisi pengguna dan data. Terbiasa memulai dari riset dan Design Thinking, merancang antarmuka di Figma, lalu membangun database MySQL di baliknya. Terbuka untuk kerja paruh waktu, freelance, dan magang lanjutan.
 Tagline singkat: Merancang tampilan yang mudah dipakai, dan sistem yang rapi di baliknya.
 
 == STATISTIK ==
@@ -32,7 +32,7 @@ Proyek 4 : Bari Coffee | Website pemesanan kafe dengan menu interaktif dan pesan
 == SKILL ==
 Desain     : Figma (wireframing, prototyping, UI components), Canva (social media design, infografis, branding kit)
 Data       : MySQL (database design, SQL query, CRUD), Microsoft Excel
-Web        : HTML, CSS, Laravel (sedang belajar)
+Web        : HTML, CSS, Laravel, Google Apps Script
 Dokumen    : Microsoft Word, PowerPoint, dokumentasi & analisis sistem
 Soft skill : Public speaking, copywriting, komunikasi, kepemimpinan, kerja tim, problem solving, time management, adaptability
 
@@ -42,7 +42,7 @@ Sekretaris OSIM (Organisasi Siswa Intra Madrasah) | MAN 1 Kota Bogor | Jun 2022 
 == KONTAK ==
 Email     : muhammadfikribari@gmail.com
 GitHub    : https://github.com/baricomp4ny
-WhatsApp  : +625693227569
+WhatsApp  : +6285693227569
 LinkedIn  : https://www.linkedin.com/in/muhammad-fikri-bari-199697366
 Instagram : https://www.instagram.com/bariii.mf/
 CV        : assets/cv.pdf

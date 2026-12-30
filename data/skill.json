@@ -27,7 +27,27 @@
     },
     {
       "nama": "Laravel",
-      "catatan": "sedang belajar",
+      "catatan": "",
+      "unggulan": false
+    },
+    {
+      "nama": "Google Apps Script",
+      "catatan": "",
+      "unggulan": false
+    },
+    {
+      "nama": "UML",
+      "catatan": "use case, activity, class, sequence",
+      "unggulan": false
+    },
+    {
+      "nama": "Pengujian sistem",
+      "catatan": "black box, pengujian otomatis",
+      "unggulan": false
+    },
+    {
+      "nama": "Edit video",
+      "catatan": "reels Instagram",
       "unggulan": false
     },
     {

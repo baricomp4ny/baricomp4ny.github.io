@@ -568,7 +568,7 @@ button { font: inherit; color: inherit; }
 .project__link .icon { transition: transform 0.2s var(--ease); }
 
 /* ---------- 4. Pendidikan & Skill ---------- */
-.edu-grid { display: grid; gap: 3rem; }
+.edu-grid, .exp-grid { display: grid; gap: 3rem; }
 
 .block-title {
   display: flex;
@@ -861,6 +861,7 @@ a.contact-item:hover .contact-item__go { color: var(--red-text); transform: tran
 
 @media (min-width: 900px) {
   .edu-grid { grid-template-columns: 1fr 1.1fr; gap: 4.5rem; }
+  .exp-grid { grid-template-columns: 1.6fr 1fr; gap: 4.5rem; }
 
   .process { grid-template-columns: repeat(var(--steps, 5), minmax(0, 1fr)); gap: 0; }
   .process::before {

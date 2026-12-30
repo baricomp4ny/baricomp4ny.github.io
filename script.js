@@ -15,10 +15,10 @@
     lokasi: ["Lokasi", "pin"], website: ["Website", "arrow"]
   };
 
-  loadData(["utama", "profile", "projects", "pendidikan", "skill", "proses", "kontak"], function (d) {
+  loadData(["utama", "profile", "projects", "pengalaman", "pendidikan", "skill", "proses", "kontak"], function (d) {
     // Kesalahan isi di satu bagian tidak boleh mematikan bagian lain
     [
-      [renderMain, d.utama], [renderProfile, d.profile], [renderEducation, d.pendidikan],
+      [renderMain, d.utama], [renderProfile, d.profile], [renderExperience, d.pengalaman], [renderEducation, d.pendidikan],
       [renderSkills, d.skill], [renderProcess, d.proses], [renderContact, d.kontak]
     ].forEach(function (job) {
       if (!job[1]) return;
@@ -107,36 +107,50 @@
     });
   }
 
+  function renderExperience(d) {
+    setText($("#pengalaman .section__lead"), d.pengantar);
+    fillOrgs($("[data-jobs]"), d.pengalaman, "h3");
+    fillTimeline($("[data-activities]"), d.kegiatan);
+  }
+
   function renderEducation(d) {
     setText($("#pendidikan .section__lead"), d.pengantar);
-    var list = $(".timeline"), schools = rows(d.pendidikan);
-    if (list && schools.length) {
-      list.textContent = "";
-      schools.forEach(function (s) {
-        var li = el("li");
-        if (s.periode) li.appendChild(el("p", "timeline__date", s.periode));
-        li.appendChild(el("h4", "timeline__title", s.nama || ""));
-        if (s.keterangan) li.appendChild(el("p", "timeline__text", s.keterangan));
-        list.appendChild(li);
-      });
-    }
-    var orgs = $("[data-orgs]"), items = rows(d.organisasi);
-    if (orgs && items.length) {
-      orgs.textContent = "";
-      items.forEach(function (o) {
-        var card = el("article", "org");
-        if (o.periode) card.appendChild(el("p", "timeline__date", o.periode));
-        card.appendChild(el("h4", "org__title", o.jabatan || ""));
-        if (o.nama) card.appendChild(el("p", "org__meta", o.nama));
-        var tasks = rows(o.tugas);
-        if (tasks.length) {
-          var ul = el("ul", "org__list");
-          tasks.forEach(function (t) { ul.appendChild(el("li", null, t)); });
-          card.appendChild(ul);
-        }
-        orgs.appendChild(card);
-      });
-    }
+    fillTimeline($("#pendidikan .timeline"), d.pendidikan);
+    fillOrgs($("[data-orgs]"), d.organisasi, "h4");
+  }
+
+  // Daftar bergaris: { periode, nama, keterangan }
+  function fillTimeline(list, data) {
+    var items = rows(data);
+    if (!list || !items.length) return;
+    list.textContent = "";
+    items.forEach(function (s) {
+      var li = el("li");
+      if (s.periode) li.appendChild(el("p", "timeline__date", s.periode));
+      li.appendChild(el("h4", "timeline__title", s.nama || ""));
+      if (s.keterangan) li.appendChild(el("p", "timeline__text", s.keterangan));
+      list.appendChild(li);
+    });
+  }
+
+  // Kartu jabatan (magang, organisasi): { periode, jabatan, nama, tugas[] }
+  function fillOrgs(box, data, heading) {
+    var items = rows(data);
+    if (!box || !items.length) return;
+    box.textContent = "";
+    items.forEach(function (o) {
+      var card = el("article", "org");
+      if (o.periode) card.appendChild(el("p", "timeline__date", o.periode));
+      card.appendChild(el(heading, "org__title", o.jabatan || ""));
+      if (o.nama) card.appendChild(el("p", "org__meta", o.nama));
+      var tasks = rows(o.tugas);
+      if (tasks.length) {
+        var ul = el("ul", "org__list");
+        tasks.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+        card.appendChild(ul);
+      }
+      box.appendChild(card);
+    });
   }
 
   function renderSkills(d) {

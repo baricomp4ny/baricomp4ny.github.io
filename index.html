@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muhammad Fikri Bari — UI/UX Designer &amp; Web Developer</title>
-  <meta name="description" content="Portofolio Muhammad Fikri Bari, mahasiswa S1 Sistem Informasi UBSI dari Kota Bogor. Desain UI/UX di Figma, database MySQL, dan web. Terbuka untuk magang.">
+  <meta name="description" content="Portofolio Muhammad Fikri Bari, mahasiswa S1 Sistem Informasi UBSI dari Kota Bogor. Desain UI/UX di Figma, database MySQL, dan web. Terbuka untuk kerja paruh waktu dan freelance.">
   <meta name="theme-color" content="#0c0707">
   <link rel="canonical" href="https://baricomp4ny.github.io/">
 
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="id_ID">
   <meta property="og:url" content="https://baricomp4ny.github.io/">
   <meta property="og:title" content="Muhammad Fikri Bari — UI/UX Designer &amp; Web Developer">
-  <meta property="og:description" content="Merancang tampilan yang mudah dipakai, dan sistem yang rapi di baliknya. Lihat proyek dan hubungi saya untuk magang.">
+  <meta property="og:description" content="Merancang tampilan yang mudah dipakai, dan sistem yang rapi di baliknya. Lihat proyek dan pengalaman saya.">
   <meta property="og:image" content="https://baricomp4ny.github.io/assets/foto.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -22,11 +22,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <!-- Animasi scroll hanya aktif jika perangkat tidak meminta "kurangi gerakan" -->
   <script>if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
   <!-- ?v=... dinaikkan setiap kali style.css/script.js diubah, agar browser tidak memakai versi lama -->
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
   <noscript><style>.hero__img { opacity: 1; }</style></noscript>
 </head>
 <body>
@@ -130,13 +130,61 @@
       </div>
     </section>
 
-    <!-- 4. PENDIDIKAN & SKILL -->
+    <!-- 4. PENGALAMAN -->
+    <section class="section" id="pengalaman" aria-labelledby="exp-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Praktik kerja</p>
+          <h2 class="section__title" id="exp-title">Pengalaman</h2>
+          <p class="section__lead">Enam bulan di Sekolah Vokasi IPB University: membangun sistem untuk kebutuhan kampus sekaligus mengerjakan konten humas.</p>
+        </header>
+
+        <div class="exp-grid">
+          <div class="orgs" data-jobs>
+            <article class="org">
+              <p class="timeline__date">Agu 2026 – Jan 2027</p>
+              <h3 class="org__title">Peserta Magang</h3>
+              <p class="org__meta">Sekolah Vokasi IPB University · Komisi Pendidikan dan Magang &amp; Komisi Humas, Promosi dan Branding</p>
+              <ul class="org__list">
+                <li>Merancang dan membangun AURA, web administrasi ujian berbasis Google Apps Script: jadwal, presensi, berita acara, serta ekspor PDF dan Excel</li>
+                <li>Mengembangkan ALISA SV, web inventaris dan peminjaman alat Laboratorium Kultur Jaringan (Laravel) untuk 74 jenis alat dengan pemindaian QR</li>
+                <li>Menggali kebutuhan lewat observasi dan wawancara, merancang database dan UML, lalu menguji sistem</li>
+                <li>Memproduksi lebih dari 50 desain feeds dan 16 video reels Instagram beserta caption-nya</li>
+              </ul>
+            </article>
+          </div>
+
+          <div>
+            <h3 class="block-title"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Kepanitiaan &amp; kursus</h3>
+            <ol class="timeline" data-activities>
+              <li>
+                <p class="timeline__date">2026</p>
+                <h4 class="timeline__title">The 16th International Sago Symposium</h4>
+                <p class="timeline__text">Panitia · Sekolah Vokasi IPB</p>
+              </li>
+              <li>
+                <p class="timeline__date">2026</p>
+                <h4 class="timeline__title">Sharing Session Talenta Riset</h4>
+                <p class="timeline__text">Panitia · Sekolah Vokasi IPB &amp; BRIN</p>
+              </li>
+              <li>
+                <p class="timeline__date">2025</p>
+                <h4 class="timeline__title">Kursus Database Administrator</h4>
+                <p class="timeline__text">Inercorp</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PENDIDIKAN & SKILL -->
     <section class="section section--alt" id="pendidikan" aria-labelledby="edu-title">
       <div class="container">
         <header class="section__head">
           <p class="eyebrow">Latar belakang</p>
           <h2 class="section__title" id="edu-title">Pendidikan &amp; Skill</h2>
-          <p class="section__lead">Terbiasa memulai dari riset dan Design Thinking, merancang antarmuka di Figma, lalu membangun database MySQL di baliknya. Sedang mencari kesempatan magang untuk menerapkan kemampuan ini di proyek nyata.</p>
+          <p class="section__lead">Terbiasa memulai dari riset dan Design Thinking, merancang antarmuka di Figma, lalu membangun sistem dan database di baliknya.</p>
         </header>
 
         <div class="edu-grid">
@@ -178,7 +226,11 @@
               <li class="chip chip--red">MySQL <small>database design, SQL query, CRUD</small></li>
               <li class="chip">HTML</li>
               <li class="chip">CSS</li>
-              <li class="chip">Laravel <small>sedang belajar</small></li>
+              <li class="chip">Laravel</li>
+              <li class="chip">Google Apps Script</li>
+              <li class="chip">UML <small>use case, activity, class, sequence</small></li>
+              <li class="chip">Pengujian sistem <small>black box, pengujian otomatis</small></li>
+              <li class="chip">Edit video <small>reels Instagram</small></li>
               <li class="chip">Microsoft Word</li>
               <li class="chip">Excel</li>
               <li class="chip">PowerPoint</li>
@@ -200,7 +252,7 @@
       </div>
     </section>
 
-    <!-- 5. CARA SAYA BEKERJA -->
+    <!-- 6. CARA SAYA BEKERJA -->
     <section class="section section--fx" id="proses" aria-labelledby="proses-title">
       <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="container">
@@ -254,7 +306,7 @@
       </div>
     </section>
 
-    <!-- 6. KUTIPAN -->
+    <!-- 7. KUTIPAN -->
     <section class="section section--tight" aria-label="Kutipan">
       <div class="container">
         <figure class="quote">
@@ -266,13 +318,13 @@
       </div>
     </section>
 
-    <!-- 7. KONTAK -->
+    <!-- 8. KONTAK -->
     <section class="section section--fx" id="kontak" aria-labelledby="kontak-title">
       <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="container">
         <p class="eyebrow">Kontak</p>
         <h2 class="contact__title" id="kontak-title">Mari Bekerja <span>Sama</span></h2>
-        <p class="contact__intro">Saya terbuka untuk kesempatan magang. Hubungi saya lewat salah satu kanal di bawah ini.</p>
+        <p class="contact__intro">Saya terbuka untuk kerja paruh waktu dan freelance di bidang web dan UI/UX, serta magang lanjutan. Hubungi saya lewat salah satu kanal di bawah ini.</p>
 
         <ul class="contact-list">
           <li class="contact-item contact-item--email">
@@ -339,7 +391,7 @@
     </section>
   </main>
 
-  <!-- 8. FOOTER -->
+  <!-- 9. FOOTER -->
   <footer class="footer">
     <div class="container footer__inner">
       <p>© <span data-year>2026</span> <span data-name>Muhammad Fikri Bari</span></p>

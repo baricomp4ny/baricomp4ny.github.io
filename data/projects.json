@@ -64,14 +64,16 @@
     "type": "Sistem Informasi Ujian",
     "period": "2026",
     "description": "Sistem administrasi ujian dan rekap kehadiran untuk Sekolah Vokasi IPB, jadwal ujian otomatis, presensi digital, serta cetak Berita Acara dan Amplop ujian ber-QR untuk pengawas.",
-    "role": "",
-    "tech": [],
+    "role": "analisis kebutuhan, desain tampilan, pengembangan web, dan pengujian",
+    "tech": [
+      "Google Apps Script"
+    ],
     "link": "",
     "status": "Sudah digunakan",
     "image": "assets/projects/aura.svg"
   },
   {
-    "title": "SILVI",
+    "title": "ALISA SV",
     "type": "Sistem Informasi Peminjaman Alat",
     "period": "2026",
     "description": "Sistem peminjaman alat Laboratorium Kultur Jaringan Sekolah Vokasi IPB berbasis QR Code. Peminjam mengajukan tanpa login lewat katalog dengan cek ketersediaan per tanggal dan matriks jadwal alat; petugas memverifikasi, mencatat serah-terima dan pengembalian lewat scan QR (kamera atau scanner USB), mengelola kondisi dan riwayat perbaikan unit, mengingatkan peminjam terlambat via email dan WhatsApp, serta mengunduh laporan PDF/Excel dari dashboard bergrafik.",

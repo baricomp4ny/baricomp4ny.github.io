@@ -18,11 +18,12 @@ Portofolio/
 │   ├── utama.json      # nama, peran, deskripsi, lokasi, foto, CV, kutipan
 │   ├── profile.json    # tagline + statistik di bagian atas
 │   ├── projects.json   # Proyek Pilihan
+│   ├── pengalaman.json # magang, kepanitiaan, kursus
 │   ├── pendidikan.json # pendidikan + organisasi
 │   ├── skill.json      # hard skill + soft skill
 │   ├── proses.json     # Cara Saya Bekerja
 │   └── kontak.json     # daftar kontak
-├── silvi/              # demo tampilan SILVI (HTML statis hasil potret aplikasi Laravel)
+├── silvi/              # demo tampilan ALISA SV (HTML statis hasil potret aplikasi Laravel)
 ├── data.txt            # sumber data isi website
 ├── referensi.png       # acuan gaya visual
 └── assets/
@@ -129,8 +130,8 @@ lalu buka http://localhost:8765.
 ---
 © Muhammad Fikri Bari
 
-## Demo tampilan SILVI
+## Demo tampilan ALISA SV
 
-Folder `silvi/` berisi potret statis aplikasi SILVI (Laravel) agar tampilannya bisa dicoba
+Folder `silvi/` berisi potret statis aplikasi ALISA SV (Laravel) agar tampilannya bisa dicoba
 di GitHub Pages: **https://baricomp4ny.github.io/silvi/**. Halaman bisa diklik (pengunjung & admin),
 tetapi tombol yang menyimpan data dimatikan. Kode lengkap: https://github.com/baricomp4ny/peminjaman-barang

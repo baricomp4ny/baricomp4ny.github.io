@@ -76,6 +76,30 @@ content:
         description: Rasio 16:10, lebar sekitar 1280px. Kompres dulu sebelum diunggah.
         options: { path: assets/projects, extensions: [png, webp, jpg, jpeg, svg], maxsize: 1MB }
 
+  - name: pengalaman
+    label: Pengalaman
+    type: file
+    path: data/pengalaman.json
+    fields:
+      - { name: pengantar, label: Kalimat pengantar, type: text }
+      - name: pengalaman
+        label: Magang & pekerjaan
+        type: object
+        list: { min: 1 }
+        fields:
+          - { name: periode, label: Periode, type: string }
+          - { name: jabatan, label: Jabatan, type: string, required: true }
+          - { name: nama, label: Tempat / bagian, type: string }
+          - { name: tugas, label: Yang dikerjakan, type: string, list: true }
+      - name: kegiatan
+        label: Kepanitiaan & kursus
+        type: object
+        list: { min: 1 }
+        fields:
+          - { name: periode, label: Tahun, type: string }
+          - { name: nama, label: Nama kegiatan, type: string, required: true }
+          - { name: keterangan, label: Peran / penyelenggara, type: string }
+
   - name: pendidikan
     label: Pendidikan & organisasi
     type: file

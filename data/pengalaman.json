@@ -1,0 +1,33 @@
+{
+  "pengantar": "Enam bulan di Sekolah Vokasi IPB University: membangun sistem untuk kebutuhan kampus sekaligus mengerjakan konten humas.",
+  "pengalaman": [
+    {
+      "periode": "Agu 2026 – Jan 2027",
+      "jabatan": "Peserta Magang",
+      "nama": "Sekolah Vokasi IPB University · Komisi Pendidikan dan Magang & Komisi Humas, Promosi dan Branding",
+      "tugas": [
+        "Merancang dan membangun AURA, web administrasi ujian berbasis Google Apps Script: jadwal, presensi, berita acara, serta ekspor PDF dan Excel",
+        "Mengembangkan ALISA SV, web inventaris dan peminjaman alat Laboratorium Kultur Jaringan (Laravel) untuk 74 jenis alat dengan pemindaian QR",
+        "Menggali kebutuhan lewat observasi dan wawancara, merancang database dan UML, lalu menguji sistem",
+        "Memproduksi lebih dari 50 desain feeds dan 16 video reels Instagram beserta caption-nya"
+      ]
+    }
+  ],
+  "kegiatan": [
+    {
+      "periode": "2026",
+      "nama": "The 16th International Sago Symposium",
+      "keterangan": "Panitia · Sekolah Vokasi IPB"
+    },
+    {
+      "periode": "2026",
+      "nama": "Sharing Session Talenta Riset",
+      "keterangan": "Panitia · Sekolah Vokasi IPB & BRIN"
+    },
+    {
+      "periode": "2025",
+      "nama": "Kursus Database Administrator",
+      "keterangan": "Inercorp"
+    }
+  ]
+}
