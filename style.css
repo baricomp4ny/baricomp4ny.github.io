@@ -307,6 +307,7 @@ button { font: inherit; color: inherit; }
   text-transform: uppercase;
 }
 .hero__desc { max-width: 34rem; color: var(--muted); }
+@media (max-width: 1023px) { .hero__desc, .hero__tagline { text-align-last: center; } } /* hero di HP rata tengah */
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -393,6 +394,14 @@ button { font: inherit; color: inherit; }
   text-transform: uppercase;
 }
 .section__lead { max-width: 42rem; color: var(--muted); }
+
+/* Semua paragraf dan poin rata kanan-kiri. Pengecualian: kutipan besar dan langkah kerja
+   (kolomnya sempit, rata kanan-kiri membuat jarak antarkata terlalu lebar). */
+.hero__desc, .hero__tagline, .section__lead, .contact__intro,
+.project__desc, .project__role, .timeline__text, .org__meta, .org__list li {
+  text-align: justify;
+  hyphens: auto;
+}
 
 /* ---------- Chip ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -504,7 +513,7 @@ button { font: inherit; color: inherit; }
   line-height: 1;
   text-transform: uppercase;
 }
-.project__desc { color: var(--muted); font-size: 0.95rem; text-align: justify; }
+.project__desc { color: var(--muted); font-size: 0.95rem; }
 .project__role { color: var(--muted); font-size: 0.9rem; }
 .project__role strong { color: var(--text); }
 .project__foot {
